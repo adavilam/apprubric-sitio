@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>AppRubric — Sistema Integral de Gestión Evaluativa</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Sistema de gestión evaluativa alineado al Instructivo de Evaluación del MINED (Nicaragua): instrumentos con apoyo de IA, cálculo automático de notas, análisis para Dirección, proyectos interdisciplinarios, Moodle y portal para familias." />
+<meta name="description" content="Sistema de gestión evaluativa alineado al Instructivo de Evaluación del MINED (Nicaragua): instrumentos con apoyo de IA, cálculo automático de notas, análisis para Dirección, proyectos interdisciplinarios, Moodle y portal para estudiantes y familias. Dos versiones: AppRubric Colegios y AppRubric Docente." />
 <link rel="canonical" href="https://apprubric.net/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://apprubric.net/" />
@@ -230,6 +230,28 @@
   .soon .badge { font-family: var(--mono); font-size: 12px; background: var(--gold-soft); color: var(--gold); padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
   .soon p { color: var(--ink-soft); margin: 0 0 8px; }
 
+  /* ================= Dos versiones ================= */
+  .versions { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+  .ver { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); scroll-margin-top: 24px; }
+  .ver .for { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; align-self: flex-start; margin-bottom: 6px; }
+  .ver-col .for { color: var(--gold); background: var(--gold-soft); }
+  .ver-doc .for { color: var(--teal); background: var(--teal-soft); }
+  .ver h3 { font-size: 25px; margin-bottom: 4px; }
+  .ver > p { color: var(--ink-soft); font-size: 15.5px; }
+  .ver .ticks { margin-bottom: 14px; }
+  .ver .trial { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 10px; }
+  .ver .trial b { font-family: var(--display); font-size: 18px; }
+  .ver .trial small { color: var(--ink-soft); font-size: 13px; }
+  .ver .trial .cta-row .btn { padding: 10px 16px; font-size: 14.5px; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #245A50; }
+  .portal-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .portal-split > div { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; }
+  .portal-split h4 { margin: 0 0 8px; font-family: var(--display); font-size: 17px; }
+  .portal-split .ticks li { font-size: 14.5px; }
+  .tabs-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .tabs-row span { font-size: 12.5px; font-weight: 600; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; }
+
   /* Banda de llamada a la acción */
   .band {
     margin-top: 40px; background: var(--navy); color: var(--white); border-radius: 18px;
@@ -285,6 +307,7 @@
     .pains { grid-template-columns: 1fr; }
     .roles { grid-template-columns: 1fr 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
+    .versions, .portal-split { grid-template-columns: 1fr; }
   }
   @media (max-width: 900px) {
     :root { --side: 0px; }
@@ -323,6 +346,11 @@
   </a>
   <nav class="side-nav">
     <ul><li><a href="#inicio">Inicio</a></li><li><a href="#reto">El reto</a></li></ul>
+    <div class="side-group">Dos versiones</div>
+    <ul>
+      <li><a href="#colegios">AppRubric Colegios</a></li>
+      <li><a href="#docente">AppRubric Docente</a></li>
+    </ul>
     <div class="side-group">Evaluación MINED</div>
     <ul>
       <li><a href="#instrumentos">Instrumentos</a></li>
@@ -339,8 +367,8 @@
     </ul>
     <div class="side-group">Comunidad educativa</div>
     <ul>
-      <li><a href="#aulas">Moodle y Classroom</a></li>
-      <li><a href="#familias">Portal para familias</a></li>
+      <li><a href="#aulas">Moodle</a></li>
+      <li><a href="#familias">Portal del Estudiante y la Familia</a></li>
       <li><a href="#gestion">Asistencia y roles</a></li>
       <li><a href="#ciudadela">Ciudadela Escolar</a></li>
     </ul>
@@ -348,7 +376,8 @@
     <ul><li><a href="#demo">Probar la demo</a></li><li><a href="#contacto">Contacto</a></li></ul>
   </nav>
   <div class="side-cta">
-    <a class="btn btn-gold" href="#contacto">Solicitar demostración</a>
+    <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Prueba para mi colegio</a>
+    <a class="btn btn-line-dark" href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Prueba gratis para docentes</a>
     <a class="btn btn-line-dark" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20una%20demostraci%C3%B3n%20de%20AppRubric" target="_blank" rel="noopener">WhatsApp 5819 6269</a>
   </div>
 </aside>
@@ -361,10 +390,10 @@
     <div>
       <p class="eyebrow">Alineado al Capítulo V del Instructivo de Evaluación del MINED</p>
       <h1>Del instrumento a la nota de corte, <em>sin una sola suma a mano.</em></h1>
-      <p class="lede">AppRubric acompaña todo el ciclo evaluativo: el docente diseña con apoyo de inteligencia artificial, Dirección autoriza y analiza, el sistema calcula cada nota según la norma y las familias ven el progreso en tiempo real.</p>
+      <p class="lede">AppRubric acompaña todo el ciclo evaluativo: el docente diseña con apoyo de inteligencia artificial, Dirección autoriza y analiza, el sistema calcula cada nota según la norma y las familias ven el progreso en tiempo real. Hay dos versiones con el mismo motor de notas: <strong>AppRubric Colegios</strong>, para todo el centro, y <strong>AppRubric Docente</strong>, para el docente que trabaja por su cuenta.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#contacto">Solicitar una demostración</a>
-        <a class="btn btn-line" href="#demo">Probar la demo ahora</a>
+        <a class="btn btn-gold" href="#colegios">AppRubric Colegios</a>
+        <a class="btn btn-line" href="#docente">AppRubric Docente</a>
       </div>
       <p class="proof">En uso diario en un centro educativo nicaragüense, con datos reales.</p>
     </div>
@@ -395,6 +424,60 @@
       <div class="pain"><div class="k">Cálculo</div><h3>El cuaderno manual acumula errores</h3><p>Convertir AA, AS, AF y AI a puntos, sumar indicadores y cerrar el corte a mano deja margen para el error.</p></div>
       <div class="pain"><div class="k">Trazabilidad</div><h3>Faltan respaldos ante la supervisión</h3><p>No siempre queda claro qué instrumento generó cada nota ni quién autorizó su uso en el aula.</p></div>
       <div class="pain"><div class="k">Visibilidad</div><h3>Dirección se entera al cierre</h3><p>Y las familias dependen de reportes impresos o mensajes sueltos para conocer el progreso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Dos versiones ================= -->
+<section id="versiones">
+  <div class="wrap">
+    <p class="eyebrow">Dos versiones, el mismo motor de notas</p>
+    <h2>Para todo el colegio o para un solo docente</h2>
+    <p class="lede">Las dos calculan cada nota con las mismas reglas del Capítulo V. Cambia quién la usa y quién decide.</p>
+
+    <div class="versions">
+      <article class="ver ver-col" id="colegios">
+        <span class="for">Para el centro educativo</span>
+        <h3>AppRubric Colegios</h3>
+        <p>Dirección, Coordinación, Registro Académico, docentes y familias trabajan sobre la misma información, cada uno con su rol.</p>
+        <ul class="ticks">
+          <li><strong>Según la política de su colegio:</strong> sus grados, secciones y materias, su forma de evaluar y quién aprueba qué.</li>
+          <li><strong>Dirección diseña el Cuaderno:</strong> reparte los 100 puntos del corte por materia y grado, y ningún instrumento llega al aula sin su aprobación.</li>
+          <li><strong>Cortes protegidos:</strong> al cerrar, las notas quedan congeladas; solo el Director reabre, con motivo.</li>
+          <li><strong>Su espacio propio:</strong> escudo, colores y nombre del colegio, y una base de datos separada de cualquier otro centro.</li>
+          <li><strong>Plan Básico o Premium:</strong> el Premium suma el análisis con IA, el Asistente Docente, los proyectos interdisciplinarios y la Práctica Adaptativa. Caja Escolar como módulo de gestión.</li>
+          <li><strong>Portal del Estudiante y la Familia</strong> con el progreso de cada alumno.</li>
+        </ul>
+        <div class="trial">
+          <b>Prueba de 7 días para su colegio</b>
+          <small>Le enviamos un acceso personal a la demo completa, con cuentas de Director, Coordinación, Registro y Docente.</small>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Solicitar prueba</a>
+            <a class="btn btn-line" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20la%20prueba%20de%20AppRubric%20Colegios%20para%20mi%20colegio" target="_blank" rel="noopener">Por WhatsApp</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="ver ver-doc" id="docente">
+        <span class="for">Para el docente</span>
+        <h3>AppRubric Docente</h3>
+        <p>Para el docente que quiere llevar su evaluación en orden aunque su colegio no use AppRubric. Se suscribe por su cuenta y es dueño de su información.</p>
+        <ul class="ticks">
+          <li><strong>Mi cuaderno:</strong> diseña el Cuaderno de Registro según la política de su colegio (4 o 5 indicadores, puntos por criterio, una o dos actividades de cierre). Siempre suma 100.</li>
+          <li><strong>Instrumentos con el Asistente Docente:</strong> importa el instrumento, el plan de clase y la Guía del Estudiante que prepara con la IA, o los escribe a mano.</li>
+          <li><strong>Cuaderno de Registro y reporte anual</strong> de su materia en PDF y Excel, listos para entregar.</li>
+          <li><strong>Respaldo en su Google Drive</strong>, en la carpeta que usted elija, y pase de lista diario.</li>
+          <li><strong>Portal para las familias de sus alumnos</strong>, con la Ruta del corte y solo las notas que usted publica.</li>
+        </ul>
+        <div class="trial">
+          <b>Prueba gratis, sin tarjeta</b>
+          <small>En la pantalla de ingreso, pulse «Pide tu prueba gratis». Revisamos la solicitud y le llega a su correo el enlace para crear su contraseña.</small>
+          <div class="cta-row">
+            <a class="btn btn-teal" href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Pedir mi prueba gratis</a>
+            <a class="btn btn-line" href="https://docente.apprubric.net/portal/#ejemplo" target="_blank" rel="noopener">Ver el portal de ejemplo</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -538,17 +621,37 @@
     <h2>Conectado con las aulas, las familias y la administración</h2>
 
     <div class="module" id="aulas">
-      <div class="module-side"><span class="norm">Aulas virtuales</span><h3>Moodle y Google Classroom</h3></div>
+      <div class="module-side"><span class="norm">Aulas virtuales</span><h3>Moodle</h3></div>
       <div class="module-body">
-        <p><strong>Moodle:</strong> AppRubric crea y mantiene en Moodle las aulas por nivel y grado, los usuarios y las matrículas, a partir de la estructura del centro. Docentes y estudiantes entran con su cuenta institucional de Google.</p>
-        <p><strong>Google Classroom, a la medida:</strong> las evaluaciones con rúbrica calificadas en Classroom se importan a AppRubric separadas por criterio, con la misma autorización de Dirección y el mismo cálculo. Para centros con Google Workspace for Education.</p>
+        <p>AppRubric crea y mantiene en Moodle las aulas por nivel y grado, los usuarios y las matrículas, a partir de la estructura del centro. Docentes y estudiantes entran con su cuenta institucional de Google.</p>
       </div>
     </div>
 
     <div class="module" id="familias">
-      <div class="module-side"><span class="norm">Estudiantes y familias</span><h3>Portal «Mi Progreso»</h3></div>
+      <div class="module-side"><span class="norm">Estudiantes y familias</span><h3>Portal del Estudiante y la Familia</h3></div>
       <div class="module-body">
-        <p>Notas por corte y por indicador, promedio anual y gráficas del avance por materia, en tiempo real. Se entra con un código de acceso, sin cuenta de correo, y reemplaza los reportes impresos y los mensajes sueltos.</p>
+        <p>El portal <strong>«Mi Progreso»</strong>: notas por corte y por indicador, promedio anual y gráficas del avance por materia, en tiempo real. Se entra con un código de acceso, sin cuenta de correo, desde la computadora o el celular, y reemplaza los reportes impresos y los mensajes sueltos.</p>
+        <div class="portal-split">
+          <div>
+            <h4>En AppRubric Colegios</h4>
+            <div class="tabs-row"><span>Mi Proyecto</span><span>Resultados</span><span>Faltas</span><span>Misiones</span><span>Práctica</span></div>
+            <ul class="ticks">
+              <li><strong>Mi Proyecto Educativo:</strong> el alumno se pone metas por materia y ve su avance real contra las notas del corte.</li>
+              <li><strong>Compartir con el docente:</strong> el alumno decide qué meta le muestra a su profesor; nada se comparte sin su permiso.</li>
+              <li><strong>Resultados oficiales</strong> criterio por criterio y en PDF, con el código que entrega el colegio.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>En AppRubric Docente</h4>
+            <div class="tabs-row"><span>Mi Proyecto</span><span>Ruta del corte</span><span>Asistencia</span><span>Resultados</span></div>
+            <ul class="ticks">
+              <li><strong>Ruta del corte:</strong> qué se evalúa en cada indicador, cómo va el alumno, consejos para la familia y las guías del estudiante en PDF.</li>
+              <li><strong>Un solo acceso</strong> con el Código MINED del alumno y el código de cada docente; las notas aparecen cuando el docente las publica.</li>
+              <li><strong>«Ver como familia»:</strong> el docente revisa lo que ve cada familia antes de compartir.</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top:14px"><a href="https://docente.apprubric.net/portal/#ejemplo" target="_blank" rel="noopener"><strong>Abrir el portal de ejemplo</strong></a> <span class="fine">(datos inventados)</span></p>
       </div>
     </div>
 
@@ -596,7 +699,7 @@
         <dt>Contraseña</dt><dd>Visitante-2026</dd>
       </dl>
       <a class="btn btn-navy" href="https://demo.apprubric.net/app/" target="_blank" rel="noopener">Abrir la demo</a>
-      <p class="demo-note">Cuenta compartida: otros visitantes pueden ver lo que haga, y el salón se vacía cada madrugada. No ingrese datos reales de estudiantes. Para recorrer un año completo con Dirección y Coordinación, solicite una demostración guiada.</p>
+      <p class="demo-note">Cuenta compartida: otros visitantes pueden ver lo que haga, y el salón se vacía cada madrugada. No ingrese datos reales de estudiantes. Para recorrer un año completo con Dirección y Coordinación, <a href="#contacto" data-interes="prueba-colegio">solicite la prueba de 7 días para su colegio</a>. ¿Es docente? <a href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Pida su prueba gratis de AppRubric Docente</a>.</p>
     </div>
   </div>
 </section>
@@ -623,6 +726,14 @@
           <label>Centro educativo<input name="centro" autocomplete="organization" required maxlength="160" /></label>
           <label><span>Teléfono <span class="opt">(opcional)</span></span><input name="telefono" type="tel" autocomplete="tel" maxlength="40" /></label>
         </div>
+        <label>Me interesa
+          <select name="interes" id="form-interes">
+            <option value="prueba-colegio">Prueba de 7 días de AppRubric Colegios</option>
+            <option value="demo-guiada">Demostración guiada para mi colegio</option>
+            <option value="docente">AppRubric Docente</option>
+            <option value="otra">Otra consulta</option>
+          </select>
+        </label>
         <label>Mensaje<textarea name="mensaje" required maxlength="3000" placeholder="Por ejemplo: cuántos grados y secciones tienen y qué les interesa ver."></textarea></label>
         <div class="hp" aria-hidden="true"><label>No llenar<input name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
         <input type="hidden" name="t" id="form-t" value="" />
@@ -724,6 +835,13 @@
   document.getElementById('form-t').value = String(Math.floor(Date.now() / 1000));
   function show(kind, text) { status.className = 'status ' + kind; status.textContent = text; }
   if (/[?&]enviado=1/.test(location.search)) show('ok', 'Mensaje enviado. Le responderemos pronto.');
+
+  // Los botones «Solicitar prueba» llegan al formulario con el interés ya elegido.
+  var interes = document.getElementById('form-interes');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-interes]'), function (a) {
+    a.addEventListener('click', function () { interes.value = a.getAttribute('data-interes'); });
+  });
+  if (/#prueba-colegio$/.test(location.hash)) { interes.value = 'prueba-colegio'; document.getElementById('contacto').scrollIntoView(); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();

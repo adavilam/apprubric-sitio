@@ -55,6 +55,15 @@ $centro = linea(campo('centro', 160));
 $telefono = linea(campo('telefono', 40));
 $mensaje = campo('mensaje', 3000);
 
+// «Me interesa»: solo valores conocidos (los botones «Solicitar prueba» lo eligen solos).
+const INTERESES = [
+    'prueba-colegio' => 'Prueba de 7 días de AppRubric Colegios',
+    'demo-guiada' => 'Demostración guiada para su colegio',
+    'docente' => 'AppRubric Docente',
+    'otra' => 'Otra consulta',
+];
+$interes = INTERESES[campo('interes', 40)] ?? 'Otra consulta';
+
 if ($nombre === '' || $centro === '' || $mensaje === '') {
     responder(422, 'Complete nombre, correo, centro educativo y mensaje.');
 }
@@ -69,13 +78,14 @@ if (is_file($marca) && time() - (int) @filemtime($marca) < ESPERA_SEGUNDOS) {
 }
 
 $cuerpo = "Mensaje desde el formulario de apprubric.net\n\n"
+    . "Le interesa: {$interes}\n"
     . "Nombre: {$nombre}\n"
     . "Correo: {$correo}\n"
     . "Centro educativo: {$centro}\n"
     . 'Teléfono: ' . ($telefono !== '' ? $telefono : '(no indicó)') . "\n\n"
     . "Mensaje:\n{$mensaje}\n";
 
-$asunto = '=?UTF-8?B?' . base64_encode('AppRubric: mensaje de ' . $nombre . ' (' . $centro . ')') . '?=';
+$asunto = '=?UTF-8?B?' . base64_encode('AppRubric (' . $interes . '): ' . $nombre . ' (' . $centro . ')') . '?=';
 $encabezados = implode("\r\n", [
     'From: AppRubric <' . REMITENTE . '>',
     'Reply-To: ' . $correo,
