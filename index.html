@@ -147,46 +147,20 @@
   .proof { margin-top: 26px; font-size: 13.5px; color: var(--ink-soft); display: flex; gap: 8px; align-items: center; }
   .proof::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--teal-bright); }
 
-  /* Firma: la rúbrica que calcula (el isotipo convertido en calculadora) */
+  /* Firma: el ciclo evaluativo (sin mecánica de cálculo) */
   .rubric {
-    background: var(--navy); color: var(--white); border-radius: 22px; padding: 24px 24px 22px;
+    background: var(--navy); color: var(--white); border-radius: 22px; padding: 26px 26px 24px;
     box-shadow: var(--shadow);
   }
-  .rubric-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
-  .rubric-head b { font-family: var(--display); font-weight: 600; font-size: 17px; }
-  .rubric-head span { font-family: var(--mono); font-size: 12px; color: #AEBBC9; }
-  .rubric-hint { font-size: 13px; color: #AEBBC9; margin: 0 0 16px; }
-  .rubric-board { position: relative; display: grid; grid-template-columns: 112px repeat(4, 1fr); gap: 8px; align-items: center; }
-  .rubric-board .lvl { font-family: var(--mono); font-size: 12px; color: #AEBBC9; text-align: center; }
-  .rubric-board .crit { font-size: 12.5px; color: #D3DCE6; line-height: 1.25; }
-  .rubric-board .crit small { display: block; color: #8193AA; font-size: 11px; }
-  .cell {
-    aspect-ratio: 1; border: 0; border-radius: 10px; cursor: pointer; position: relative; z-index: 2;
-    background: rgba(255,255,255,.09); color: transparent;
-    font: 600 12px var(--mono); transition: background .2s ease, transform .15s ease, color .2s ease;
-  }
-  .cell:hover { background: rgba(255,255,255,.18); }
-  .cell[aria-pressed="true"] { color: var(--navy); transform: scale(1.04); }
-  .cell[aria-pressed="true"][data-l="0"] { background: var(--rose-soft); }
-  .cell[aria-pressed="true"][data-l="1"] { background: var(--white); }
-  .cell[aria-pressed="true"][data-l="2"] { background: var(--teal-bright); }
-  .cell[aria-pressed="true"][data-l="3"] { background: var(--gold-bright); }
-  .trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+  .rubric-head { margin-bottom: 14px; }
+  .rubric-head b { font-family: var(--display); font-weight: 600; font-size: 19px; }
+  .cycle { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: paso; }
+  .cycle li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.07); font-size: 15px; color: #E3EAF0; }
+  .cycle li::before { content: counter(paso); font-family: var(--mono); font-weight: 600; font-size: 14px; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--gold-bright); color: var(--navy); }
+  .cycle li:last-child::before { background: var(--teal-bright); }
+  .cycle li span { display: block; font-size: 12.5px; color: #AEBBC9; }
   .hero-grid > *, .module > *, .contact-grid > * { min-width: 0; }
-  .trace polyline { fill: none; stroke: url(#trazo); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: all .35s ease; }
-  .rubric-total {
-    margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--navy-line);
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  }
-  .rubric-total .lbl { font-size: 13px; color: #AEBBC9; }
-  .rubric-total .pts { font-family: var(--mono); font-size: 13px; color: #D3DCE6; }
-  .score { font-family: var(--mono); font-weight: 600; font-size: 34px; line-height: 1; color: #fff; }
-  .score .q { font-size: 15px; margin-left: 8px; padding: 3px 8px; border-radius: 6px; vertical-align: middle; }
-  .q-AA { background: var(--gold-bright); color: var(--navy); }
-  .q-AS { background: var(--teal-bright); color: var(--navy); }
-  .q-AF { background: var(--white); color: var(--navy); }
-  .q-AI { background: var(--rose-soft); color: var(--rose); }
-  .rubric-note { font-size: 11.5px; color: #8193AA; margin: 12px 0 0; }
+  .rubric-note { font-size: 11.5px; color: #8193AA; margin: 14px 0 0; }
 
   /* ================= Reto ================= */
   .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
@@ -208,23 +182,7 @@
   .ticks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 7px; border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg); }
   .ticks li strong { color: var(--ink); }
 
-  table.data { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 14.5px; background: var(--card); border-radius: 12px; overflow: hidden; }
-  table.data caption { text-align: left; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; }
-  table.data th, table.data td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
-  table.data thead th { background: var(--navy); color: #fff; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
-  table.data tr:last-child td { border-bottom: 0; }
-  table.data .num { font-family: var(--mono); text-align: center; }
-  .table-scroll { overflow-x: auto; }
   .fine { font-size: 13px; color: var(--ink-soft); font-style: italic; }
-
-  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 6px; }
-  .flow span { background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; font-weight: 600; }
-  .flow i { font-style: normal; color: var(--gold); font-weight: 700; }
-
-  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-  .role { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; }
-  .role b { display: block; font-size: 14.5px; }
-  .role span { font-size: 13px; color: var(--ink-soft); }
 
   .soon { background: var(--card); border: 1px dashed #B9C6C1; border-radius: 16px; padding: 24px 26px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
   .soon .badge { font-family: var(--mono); font-size: 12px; background: var(--gold-soft); color: var(--gold); padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
@@ -249,8 +207,6 @@
   .portal-split > div { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; }
   .portal-split h4 { margin: 0 0 8px; font-family: var(--display); font-size: 17px; }
   .portal-split .ticks li { font-size: 14.5px; }
-  .tabs-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
-  .tabs-row span { font-size: 12.5px; font-weight: 600; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; }
 
   /* Banda de llamada a la acción */
   .band {
@@ -260,11 +216,8 @@
   .band p { margin: 0; font-family: var(--display); font-size: 21px; color: #fff; max-width: 34ch; }
 
   /* ================= Demo ================= */
-  .demo-card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-top: 26px; }
-  .cred { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; }
-  .cred dt { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
-  .cred dd { margin: 0; font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; }
-  .demo-note { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-soft); margin: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .demo-card { background: var(--card); border: 1px solid var(--rule); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); display: grid; gap: 18px; margin-top: 26px; }
+  .demo-note { font-size: 13.5px; color: var(--ink-soft); margin: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
 
   /* ================= Contacto ================= */
   .contact { background: var(--navy); color: var(--white); border-bottom: 0; }
@@ -305,7 +258,6 @@
   @media (max-width: 980px) {
     .module { grid-template-columns: 1fr; gap: 10px; }
     .pains { grid-template-columns: 1fr; }
-    .roles { grid-template-columns: 1fr 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
     .versions, .portal-split { grid-template-columns: 1fr; }
   }
@@ -323,10 +275,8 @@
     section { padding: 56px 0; }
     .hero { padding: 40px 0 56px; }
     .rubric { padding: 18px 14px; border-radius: 18px; }
-    .rubric-board { grid-template-columns: 82px repeat(4, 1fr); gap: 6px; }
-    .roles { grid-template-columns: 1fr; }
     .field-row { grid-template-columns: 1fr; }
-    .demo-card { grid-template-columns: 1fr; padding: 20px; }
+    .demo-card { padding: 20px; }
     .soon { grid-template-columns: 1fr; }
   }
 </style>
@@ -374,7 +324,7 @@
       <li><a href="#ciudadela">Ciudadela Escolar</a></li>
     </ul>
     <div class="side-group">Conózcalo</div>
-    <ul><li><a href="#demo">Probar la demo</a></li><li><a href="#contacto">Contacto</a></li></ul>
+    <ul><li><a href="#demo">Solicitar la prueba</a></li><li><a href="#contacto">Contacto</a></li></ul>
   </nav>
   <div class="side-cta">
     <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Prueba para mi colegio</a>
@@ -400,17 +350,15 @@
     </div>
 
     <div class="rubric" aria-labelledby="calc-title">
-      <div class="rubric-head"><b id="calc-title">Pruebe el cálculo</b><span>Indicador de Logro · 15 pts</span></div>
-      <p class="rubric-hint">Elija un nivel para cada criterio.</p>
-      <div class="rubric-board" id="board">
-        <svg class="trace" aria-hidden="true"><defs><linearGradient id="trazo" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#E9EDF0"/><stop offset=".5" stop-color="#59B0A0"/><stop offset="1" stop-color="#DCB055"/></linearGradient></defs><polyline points="" /></svg>
-        <span></span><span class="lvl">AI</span><span class="lvl">AF</span><span class="lvl">AS</span><span class="lvl">AA</span>
-      </div>
-      <div class="rubric-total">
-        <div><div class="lbl">Nota del indicador</div><div class="pts" id="pts" aria-live="polite"></div></div>
-        <div class="score" id="score"></div>
-      </div>
-      <p class="rubric-note">Ejemplo simplificado de la conversión del Arto. 21. En AppRubric el cálculo completo del corte lo hace el servidor.</p>
+      <div class="rubric-head"><b id="calc-title">Todo el ciclo evaluativo, en un solo lugar</b></div>
+      <ol class="cycle">
+        <li><div>El docente diseña<span>con apoyo de inteligencia artificial</span></div></li>
+        <li><div>Dirección autoriza<span>antes de que llegue al aula</span></div></li>
+        <li><div>El docente califica<span>en el salón, en línea o sin conexión</span></div></li>
+        <li><div>El sistema calcula<span>cada nota según el Instructivo del MINED</span></div></li>
+        <li><div>Las familias ven el progreso<span>en tiempo real</span></div></li>
+      </ol>
+      <p class="rubric-note">El servidor valida y calcula; ninguna nota oficial la decide una IA.</p>
     </div>
   </div>
 </section>
@@ -443,8 +391,8 @@
         <p>Dirección, Coordinación, Registro Académico, docentes y familias trabajan sobre la misma información, cada uno con su rol.</p>
         <ul class="ticks">
           <li><strong>Según la política de su colegio:</strong> sus grados, secciones y materias, su forma de evaluar y quién aprueba qué.</li>
-          <li><strong>Dirección diseña el Cuaderno:</strong> reparte los 100 puntos del corte por materia y grado, y ningún instrumento llega al aula sin su aprobación.</li>
-          <li><strong>Cortes protegidos:</strong> al cerrar, las notas quedan congeladas; solo el Director reabre, con motivo.</li>
+          <li><strong>Dirección define cómo se evalúa</strong> en su centro, y ningún instrumento llega al aula sin su aprobación.</li>
+          <li><strong>Cortes protegidos:</strong> al cerrar un corte, sus notas quedan resguardadas y todo cambio posterior queda registrado.</li>
           <li><strong>Su espacio propio:</strong> escudo, colores y nombre del colegio, y una base de datos separada de cualquier otro centro.</li>
           <li><strong>Plan Básico o Premium:</strong> el Premium suma el análisis con IA, el Asistente Docente, los proyectos interdisciplinarios y la Práctica Adaptativa. Caja Escolar como módulo de gestión.</li>
           <li><strong>Portal del Estudiante y la Familia</strong> con el progreso de cada alumno.</li>
@@ -464,11 +412,11 @@
         <h3>AppRubric Docente</h3>
         <p>Para el docente que quiere llevar su evaluación en orden aunque su colegio no use AppRubric. Se suscribe por su cuenta y es dueño de su información.</p>
         <ul class="ticks">
-          <li><strong>Mi cuaderno:</strong> diseña el Cuaderno de Registro según la política de su colegio (4 o 5 indicadores, puntos por criterio, una o dos actividades de cierre). Siempre suma 100.</li>
-          <li><strong>Instrumentos con el Asistente Docente:</strong> importa el instrumento, el plan de clase y la Guía del Estudiante que prepara con la IA, o los escribe a mano.</li>
+          <li><strong>Mi cuaderno:</strong> arma su Cuaderno de Registro según la política de su colegio.</li>
+          <li><strong>Instrumentos con el Asistente Docente:</strong> prepara con la IA su instrumento, su plan de clase y la guía del estudiante, o los escribe a mano.</li>
           <li><strong>Cuaderno de Registro y reporte anual</strong> de su materia en PDF y Excel, listos para entregar.</li>
           <li><strong>Respaldo en su Google Drive</strong>, en la carpeta que usted elija, y pase de lista diario.</li>
-          <li><strong>Portal para las familias de sus alumnos</strong>, con la Ruta del corte y solo las notas que usted publica.</li>
+          <li><strong>Portal para las familias de sus alumnos</strong>, con las notas que usted decide publicar.</li>
         </ul>
         <div class="trial">
           <b>Prueba gratis, sin tarjeta</b>
@@ -488,15 +436,15 @@
   <div class="wrap">
     <p class="eyebrow">Evaluación MINED</p>
     <h2>La norma, convertida en flujo de trabajo</h2>
-    <p class="lede">Cada pieza responde a un artículo del Instructivo de Evaluación. El servidor valida y calcula; la pantalla solo captura y muestra.</p>
+    <p class="lede">Cada pieza responde a un artículo del Instructivo de Evaluación, con las notas calculadas por el sistema y no a mano.</p>
 
     <div class="module" id="instrumentos">
       <div class="module-side"><span class="norm">Criterios 1 · 2 · 3</span><h3>Instrumentos de evaluación</h3></div>
       <div class="module-body">
-        <p>Rúbrica analítica, guía de observación, escala de valoración y lista de cotejo. Cada instrumento evalúa los <strong>tres criterios a la vez</strong>: conceptual, procedimental y actitudinal, con la correspondencia oficial del Ministerio.</p>
+        <p>Rúbrica analítica, guía de observación, escala de valoración y lista de cotejo, alineados a los <strong>tres criterios del Ministerio</strong>: conceptual, procedimental y actitudinal.</p>
         <ul class="ticks">
-          <li><strong>Autorización previa:</strong> un instrumento se usa en el aula solo después de que Dirección o Coordinación lo aprueba.</li>
-          <li><strong>Sin indicadores repetidos:</strong> el sistema bloquea repetir un Indicador, o los mismos criterios y niveles de otro, en el mismo salón y materia. Solo el Director registra una excepción.</li>
+          <li><strong>Autorización previa:</strong> un instrumento se usa en el aula solo con la aprobación de Dirección o Coordinación.</li>
+          <li><strong>Control de calidad:</strong> el sistema evita que se repitan indicadores en un mismo salón y materia.</li>
           <li><strong>Respaldo en PDF</strong> de cada instrumento para el archivo del docente.</li>
         </ul>
       </div>
@@ -505,42 +453,18 @@
     <div class="module" id="calculo">
       <div class="module-side"><span class="norm">Arto. 21 – 29</span><h3>Cálculo automático de notas</h3></div>
       <div class="module-body">
-        <div class="table-scroll">
-          <table class="data">
-            <caption>Conversión cualitativa y cuantitativa (Arto. 21)</caption>
-            <thead><tr><th>Escala</th><th class="num">Rango</th><th>Significado</th><th class="num">Ponderación</th></tr></thead>
-            <tbody>
-              <tr><td class="num">AA</td><td class="num">90–100</td><td>Aprendizaje Avanzado</td><td class="num">100%</td></tr>
-              <tr><td class="num">AS</td><td class="num">76–89</td><td>Aprendizaje Satisfactorio</td><td class="num">80%</td></tr>
-              <tr><td class="num">AF</td><td class="num">60–75</td><td>Aprendizaje Fundamental</td><td class="num">60%</td></tr>
-              <tr><td class="num">AI</td><td class="num">&lt;60</td><td>Aprendizaje Inicial</td><td class="num">40%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="table-scroll">
-          <table class="data">
-            <caption>Estructura del corte evaluativo (Arto. 23–24)</caption>
-            <thead><tr><th>Componente</th><th class="num">Puntaje</th></tr></thead>
-            <tbody>
-              <tr><td>Indicadores de Logro (4 o 5, según modalidad)</td><td class="num">60 pts</td></tr>
-              <tr><td>Revisión del Cuaderno del Alumno *</td><td class="num">10 pts</td></tr>
-              <tr><td>Evaluación Final del Corte</td><td class="num">30 pts</td></tr>
-              <tr><td><strong>Total del corte</strong></td><td class="num"><strong>100 pts</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="fine">* Regla particular del centro que hoy opera AppRubric. La estructura de puntos de cada materia siempre suma 100 y se adapta a la normativa de cada institución durante la implementación.</p>
-        <p>Incluye <strong>NICAMATE</strong> para Matemática en Secundaria, materias mixtas (Arto. 24), Desempeño Personal cualitativo a cargo del Profesor Guía (Arto. 28) y predominancia cualitativa con desempate a favor del estudiante (Arto. 23 y 29). Las notas se entregan sin decimales.</p>
+        <p>Aplica la conversión cualitativa y cuantitativa y las reglas de cierre del Instructivo (Arto. 21 al 29) sin una suma a mano, con la estructura de puntos que adopta cada institución.</p>
+        <p>Cubre las particularidades del Instructivo: <strong>NICAMATE</strong> para Matemática en Secundaria, materias mixtas y Desempeño Personal a cargo del Profesor Guía. Las notas se entregan sin decimales.</p>
       </div>
     </div>
 
     <div class="module" id="cuaderno">
       <div class="module-side"><span class="norm">Cierre de corte</span><h3>Cuaderno de Registro digital</h3></div>
       <div class="module-body">
-        <p>La estructura que el docente ya conoce, calculada en vivo: cada indicador con sus tres criterios, nota cualitativa y cuantitativa, subtotales, acumulado y nota de corte, trazable hasta el instrumento que la originó.</p>
+        <p>La estructura que el docente ya conoce, calculada en vivo y trazable hasta el instrumento que originó cada nota.</p>
         <ul class="ticks">
-          <li><strong>Corte cerrado, corte congelado:</strong> ninguna nota cambia en silencio. Reabrir es exclusivo del Director, con motivo, y queda registrado.</li>
-          <li><strong>Registro Manual:</strong> el docente que califica en papel ingresa con un asistente guiado lo que ya calificó.</li>
+          <li><strong>Corte cerrado, corte protegido:</strong> ninguna nota cambia en silencio; toda reapertura queda bajo control de la Dirección y registrada.</li>
+          <li><strong>Registro Manual:</strong> el docente que califica en papel puede ingresar lo que ya calificó.</li>
           <li><strong>Funciona sin conexión:</strong> la captura se guarda en el dispositivo y se sincroniza al volver internet, sin perder ni duplicar notas.</li>
           <li><strong>Consolidado Anual</strong> oficial para Registro Académico, en Excel y PDF.</li>
         </ul>
@@ -550,8 +474,8 @@
     <div class="module" id="seguimiento">
       <div class="module-side"><span class="norm">Arto. 32</span><h3>Excepciones y Cronograma</h3></div>
       <div class="module-body">
-        <p><strong>Excepciones formales:</strong> cuando un estudiante no completa una valoración por causa justificada, el espacio queda visible como pendiente y solo el Director autoriza la excepción y su posterior habilitación. Mientras siga abierta, el corte de ese estudiante no se cierra.</p>
-        <p><strong>Cronograma de Evaluación:</strong> Dirección fija las fechas límite de cada indicador y el cierre por materia. El panel «Docentes atrasados» muestra en tiempo real quién va al día, sin bloquear la captura de una nota atrasada.</p>
+        <p><strong>Excepciones formales:</strong> los casos justificados se gestionan con autorización de la Dirección y quedan visibles y trazables, sin que se pierda ninguna valoración.</p>
+        <p><strong>Cronograma de Evaluación:</strong> Dirección fija las fechas límite y ve en tiempo real quién va al día.</p>
       </div>
     </div>
   </div>
@@ -568,10 +492,7 @@
       <div class="module-side"><span class="norm ai">Para el docente</span><h3>Asistente Docente</h3></div>
       <div class="module-body">
         <p>Parte de la <strong>Programación Didáctica del grado y la materia</strong>: la analiza y, a partir de ella, prepara con el docente el plan de clase, el instrumento de evaluación alineado al MINED y la guía del estudiante.</p>
-        <div class="flow" aria-label="Recorrido del Asistente Docente">
-          <span>Programación Didáctica</span><i>→</i><span>Plan de clase</span><i>→</i><span>Instrumento</span><i>→</i><span>Guía del estudiante</span><i>→</i><span>AppRubric</span>
-        </div>
-        <p>El instrumento llega a AppRubric listo para importar. <strong>El servidor valida</strong> que cumpla la estructura del MINED antes de aceptarlo, y después pasa por la autorización de Dirección como cualquier otro.</p>
+        <p>El instrumento llega a AppRubric listo para usar y pasa por la autorización de Dirección como cualquier otro.</p>
       </div>
     </div>
 
@@ -580,10 +501,9 @@
       <div class="module-body">
         <p>A partir de las notas ya registradas, la IA redacta un diagnóstico para la conversación pedagógica con cada docente.</p>
         <ul class="ticks">
-          <li><strong>Por indicador:</strong> por grado, materia y corte, en qué indicadores los estudiantes necesitan más apoyo y cómo se comparan las secciones.</li>
-          <li><strong>Docentes atrasados:</strong> quién va retrasado con el cronograma y en qué.</li>
-          <li><strong>Mi Análisis:</strong> cada docente analiza sus propias secciones, por indicador o del corte completo.</li>
-          <li><strong>Plan de Implementación:</strong> las acciones acordadas con el docente quedan como tareas con responsable, fecha límite y estado. El sistema avisa al asignarlas y completarlas, y recuerda cada día las atrasadas.</li>
+          <li><strong>Por indicador:</strong> en qué indicadores los estudiantes necesitan más apoyo, por grado, materia y corte.</li>
+          <li><strong>Seguimiento a docentes:</strong> quién va al día con el cronograma y quién necesita apoyo.</li>
+          <li><strong>Plan de Implementación:</strong> las acciones acordadas con el docente quedan con responsable, fecha y seguimiento.</li>
         </ul>
         <p>Los informes se descargan en PDF.</p>
       </div>
@@ -592,16 +512,13 @@
     <div class="module" id="analitica">
       <div class="module-side"><span class="norm ai">Novedad</span><h3>Analítica educativa: Sesión de Evaluación</h3></div>
       <div class="module-body">
-        <p>Los colegios ya generan los datos: notas por corte, indicadores, criterios, asistencia y excepciones. <strong>La Sesión de Evaluación los convierte en análisis para decidir en la reunión de cierre de corte</strong>, sin exportar a hojas de cálculo ni armar informes a mano. Se calcula con los datos reales que AppRubric ya guarda, en el momento en que se cierra cada corte.</p>
+        <p>Los colegios ya generan los datos: notas, indicadores y asistencia. <strong>La Sesión de Evaluación los convierte en análisis para decidir en la reunión de cierre de corte</strong>, sin exportar a hojas de cálculo ni armar informes a mano.</p>
         <ul class="ticks">
-          <li><strong>Resumen del grupo:</strong> promedio, porcentaje de aprobados y distribución AA, AS, AF y AI por materia y salón.</li>
-          <li><strong>Evolución entre cortes:</strong> quién mejora, quién baja, qué materias se recuperaron y qué dificultades persisten.</li>
-          <li><strong>Ficha del estudiante:</strong> sus notas, su evolución y sus alertas en una sola pantalla, para la reunión alumno por alumno.</li>
-          <li><strong>Alertas que explican su motivo:</strong> reglas claras, por ejemplo «nota cerca de 60 y cayendo», y no una caja negra. Ayudan a decidir a tiempo; no etiquetan al estudiante.</li>
-          <li><strong>Calidad de los indicadores:</strong> detecta criterios que casi nadie logra o que no distinguen entre niveles, para mejorar la evaluación.</li>
+          <li><strong>Resumen del grupo y evolución entre cortes</strong>, por materia y salón.</li>
+          <li><strong>Ficha del estudiante</strong> en una sola pantalla, para la reunión alumno por alumno.</li>
+          <li><strong>Alertas con su motivo explicado</strong>, para decidir a tiempo sin etiquetar al estudiante.</li>
         </ul>
-        <p><strong>Privacidad primero.</strong> Es de solo lectura: no calcula ni modifica ninguna nota oficial. Los datos se quedan en la instalación del propio colegio y cada persona ve solo lo que le corresponde: el Coordinador, sus salones; el docente, sus materias. Los estudiantes con una excepción formal del Arto. 32 se marcan para que no se lean como bajo rendimiento.</p>
-        <p><strong>También para las familias.</strong> Lo que se descubra sobre el avance de un estudiante podrá compartirse con su familia en «Mi Progreso», con un lenguaje claro y solo con los datos de su hijo o hija, nunca con los de otros estudiantes.</p>
+        <p><strong>Privacidad primero.</strong> Es de solo lectura: no modifica ninguna nota oficial. Los datos se quedan en la instalación del propio colegio y cada persona ve solo lo que le corresponde.</p>
         <div class="soon">
           <span class="badge">En desarrollo</span>
           <div>
@@ -615,18 +532,14 @@
       <div class="module-side"><span class="norm ai">Entre materias</span><h3>Proyectos interdisciplinarios</h3></div>
       <div class="module-body">
         <p>Los planes de clase de todos los docentes forman un <strong>mapa curricular</strong> de competencias, indicadores y temas por grado y materia. Sobre ese mapa, la IA sugiere cada día puentes entre materias que pueden convertirse en un proyecto común.</p>
-        <ul class="ticks">
-          <li><strong>Diseño en equipo:</strong> dos o tres docentes diseñan el proyecto con el Asistente y cada uno recibe el instrumento de su materia.</li>
-          <li><strong>Autorización en paquete:</strong> Dirección aprueba o devuelve todos los instrumentos del proyecto de una vez.</li>
-          <li><strong>Cada materia certifica lo suyo:</strong> cada docente califica su propio Indicador de Logro, sin mezclar notas entre materias.</li>
-        </ul>
+        <p>Dos o tres docentes diseñan el proyecto con el Asistente, Dirección lo autoriza completo y cada materia evalúa lo suyo, sin mezclar notas.</p>
       </div>
     </div>
 
     <div class="module" id="practica">
       <div class="module-side"><span class="norm ai">Formativa</span><h3>Práctica Adaptativa</h3></div>
       <div class="module-body">
-        <p>Cuestionarios que ajustan la dificultad de cada pregunta según el desempeño del estudiante, para reforzar entre evaluaciones. <strong>Nunca toca el cuaderno ni la nota de corte</strong>, y cada docente decide si la usa.</p>
+        <p>Cuestionarios que se adaptan al ritmo de cada estudiante, para reforzar entre evaluaciones. <strong>Nunca toca el cuaderno ni la nota de corte</strong>, y cada docente decide si la usa.</p>
       </div>
     </div>
 
@@ -653,24 +566,20 @@
     <div class="module" id="familias">
       <div class="module-side"><span class="norm">Estudiantes y familias</span><h3>Portal del Estudiante y la Familia</h3></div>
       <div class="module-body">
-        <p>El portal <strong>«Mi Progreso»</strong>: notas por corte y por indicador, promedio anual y gráficas del avance por materia, en tiempo real. Se entra con un código de acceso, sin cuenta de correo, desde la computadora o el celular, y reemplaza los reportes impresos y los mensajes sueltos.</p>
+        <p>El portal <strong>«Mi Progreso»</strong>: notas, promedio anual y gráficas del avance por materia, en tiempo real, desde la computadora o el celular. Reemplaza los reportes impresos y los mensajes sueltos.</p>
         <div class="portal-split">
           <div>
             <h4>En AppRubric Colegios</h4>
-            <div class="tabs-row"><span>Mi Proyecto</span><span>Resultados</span><span>Faltas</span><span>Misiones</span><span>Práctica</span></div>
             <ul class="ticks">
-              <li><strong>Mi Proyecto Educativo:</strong> el alumno se pone metas por materia y ve su avance real contra las notas del corte.</li>
-              <li><strong>Compartir con el docente:</strong> el alumno decide qué meta le muestra a su profesor; nada se comparte sin su permiso.</li>
-              <li><strong>Resultados oficiales</strong> criterio por criterio y en PDF, con el código que entrega el colegio.</li>
+              <li><strong>Mi Proyecto Educativo:</strong> el alumno se pone metas y ve su avance real.</li>
+              <li><strong>Resultados oficiales</strong> en PDF, con el acceso que entrega el colegio.</li>
             </ul>
           </div>
           <div>
             <h4>En AppRubric Docente</h4>
-            <div class="tabs-row"><span>Mi Proyecto</span><span>Ruta del corte</span><span>Asistencia</span><span>Resultados</span></div>
             <ul class="ticks">
-              <li><strong>Ruta del corte:</strong> qué se evalúa en cada indicador, cómo va el alumno, consejos para la familia y las guías del estudiante en PDF.</li>
-              <li><strong>Un solo acceso</strong> con el Código MINED del alumno y el código de cada docente; las notas aparecen cuando el docente las publica.</li>
-              <li><strong>«Ver como familia»:</strong> el docente revisa lo que ve cada familia antes de compartir.</li>
+              <li><strong>Ruta del corte:</strong> qué se evalúa y cómo va el alumno, con consejos para la familia.</li>
+              <li><strong>Las notas aparecen cuando el docente las publica</strong>, y puede revisar antes lo que verá cada familia.</li>
             </ul>
           </div>
         </div>
@@ -682,14 +591,7 @@
       <div class="module-side"><span class="norm">Administración</span><h3>Asistencia, accesos y roles</h3></div>
       <div class="module-body">
         <p><strong>Asistencia diaria</strong> desde la computadora o el celular, con la lista descargable de cada salón y el reporte diario para el MINED. Solo entran cuentas autorizadas por Dirección, con inicio de sesión de Google.</p>
-        <div class="roles">
-          <div class="role"><b>Director</b><span>Toda la entidad: autoriza, resuelve excepciones y reabre cortes.</span></div>
-          <div class="role"><b>Coordinador</b><span>Solo los grados y salones a su cargo.</span></div>
-          <div class="role"><b>Docente</b><span>Sus materias y salones asignados.</span></div>
-          <div class="role"><b>Profesor Guía</b><span>Desempeño Personal y consolidado de su salón.</span></div>
-          <div class="role"><b>Registro Académico</b><span>Toda la entidad, para consulta y descarga.</span></div>
-          <div class="role"><b>Administrador</b><span>Usuarios, salones, catálogo y configuración.</span></div>
-        </div>
+        <p>Cada persona ve solo lo que le corresponde: Dirección, Coordinación, docentes, Profesores Guía y Registro Académico, cada uno con su rol.</p>
         <p style="margin-top:14px"><strong>Salón de Prueba:</strong> un aula de práctica donde cualquier docente ensaya sin tocar datos oficiales.</p>
       </div>
     </div>
@@ -713,16 +615,14 @@
 <section id="demo">
   <div class="wrap">
     <p class="eyebrow">Pruébelo usted mismo</p>
-    <h2>Entre a la demo como docente</h2>
-    <p class="lede">Un salón de práctica con tres estudiantes ficticios: cree un indicador, diseñe un instrumento y capture notas. El cálculo es el mismo de un centro real.</p>
+    <h2>Conozca AppRubric con su colegio</h2>
+    <p class="lede">Un recorrido completo con cuentas de Dirección, Coordinación, Registro y Docente, en un entorno de práctica con datos ficticios. Le enviamos un acceso personal.</p>
     <div class="demo-card">
-      <dl class="cred">
-        <dt>Dirección</dt><dd>demo.apprubric.net</dd>
-        <dt>Usuario</dt><dd>visitante@demo.apprubric.net</dd>
-        <dt>Contraseña</dt><dd>Visitante-2026</dd>
-      </dl>
-      <a class="btn btn-navy" href="https://demo.apprubric.net/app/" target="_blank" rel="noopener">Abrir la demo</a>
-      <p class="demo-note">Cuenta compartida: otros visitantes pueden ver lo que haga, y el salón se vacía cada madrugada. No ingrese datos reales de estudiantes. Para recorrer un año completo con Dirección y Coordinación, <a href="#contacto" data-interes="prueba-colegio">solicite la prueba de 7 días para su colegio</a>. ¿Es docente? <a href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Pida su prueba gratis de AppRubric Docente</a>.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Solicitar prueba de 7 días</a>
+        <a class="btn btn-line" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20la%20prueba%20de%20AppRubric%20Colegios%20para%20mi%20colegio" target="_blank" rel="noopener">Por WhatsApp</a>
+      </div>
+      <p class="demo-note">¿Es docente? <a href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Pida su prueba gratis de AppRubric Docente</a>.</p>
     </div>
   </div>
 </section>
@@ -781,57 +681,6 @@
 
 <script>
 (function () {
-  // ---------- Calculadora de la portada ----------
-  var CRITERIA = [['Criterio 1', 'Conceptual'], ['Criterio 2', 'Procedimental'], ['Criterio 3', 'Actitudinal']];
-  var LEVELS = ['AI', 'AF', 'AS', 'AA'];
-  var POINTS = [2, 3, 4, 5]; // 5 pts por criterio x ponderación del Arto. 21 (40/60/80/100 %)
-  var picked = [3, 2, 3];
-  var board = document.getElementById('board');
-  var line = board.querySelector('polyline');
-  var cells = [];
-
-  CRITERIA.forEach(function (c, r) {
-    var lab = document.createElement('span');
-    lab.className = 'crit';
-    lab.innerHTML = c[1] + '<small>' + c[0] + '</small>';
-    board.appendChild(lab);
-    cells[r] = [];
-    LEVELS.forEach(function (lv, l) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'cell'; b.dataset.l = l; b.textContent = lv;
-      b.setAttribute('aria-label', c[1] + ': ' + lv);
-      b.addEventListener('click', function () { picked[r] = l; render(); });
-      board.appendChild(b);
-      cells[r][l] = b;
-    });
-  });
-
-  function qual(n) { return n >= 90 ? 'AA' : n >= 76 ? 'AS' : n >= 60 ? 'AF' : 'AI'; }
-
-  function render() {
-    var sum = 0;
-    cells.forEach(function (row, r) {
-      row.forEach(function (b, l) { b.setAttribute('aria-pressed', l === picked[r] ? 'true' : 'false'); });
-      sum += POINTS[picked[r]];
-    });
-    var note = Math.ceil(sum / 15 * 100);
-    var q = qual(note);
-    document.getElementById('pts').textContent = sum + ' / 15 pts';
-    document.getElementById('score').innerHTML = note + '<span class="q q-' + q + '">' + q + '</span>';
-    drawTrace();
-  }
-
-  function drawTrace() {
-    var box = board.getBoundingClientRect();
-    var pts = picked.map(function (l, r) {
-      var c = cells[r][l].getBoundingClientRect();
-      return (c.left - box.left + c.width / 2).toFixed(1) + ',' + (c.top - box.top + c.height / 2).toFixed(1);
-    });
-    line.setAttribute('points', pts.join(' '));
-  }
-  window.addEventListener('resize', drawTrace);
-  render();
-
   // ---------- Menú lateral ----------
   var btn = document.querySelector('.menu-btn');
   function setMenu(open) { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
