@@ -231,6 +231,8 @@
   .channels small { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #8193AA; }
   .channels span { font-size: 16px; color: #fff; }
   form.msg { background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+  .hs-card { background: #fff; color: #1b2a3d; }
+  .hs-note { color: #5b6b7f; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: #D3DCE6; }
   label .opt { font-weight: 400; color: #8193AA; }
@@ -640,32 +642,11 @@
         <li><a href="https://www.facebook.com/AppRubric" target="_blank" rel="noopener"><small>Facebook</small><span>AppRubric</span></a></li>
       </ul>
 
-      <form class="msg" id="contact-form" action="contacto.php" method="post" novalidate>
-        <div class="field-row">
-          <label>Nombre<input name="nombre" autocomplete="name" required maxlength="120" /></label>
-          <label>Correo<input name="correo" type="email" autocomplete="email" required maxlength="160" /></label>
-        </div>
-        <div class="field-row">
-          <label>Centro educativo<input name="centro" autocomplete="organization" required maxlength="160" /></label>
-          <label><span>Teléfono <span class="opt">(opcional)</span></span><input name="telefono" type="tel" autocomplete="tel" maxlength="40" /></label>
-        </div>
-        <label>Me interesa
-          <select name="interes" id="form-interes">
-            <option value="prueba-colegio">Prueba de 7 días de AppRubric Colegios</option>
-            <option value="demo-guiada">Demostración guiada para mi colegio</option>
-            <option value="docente">AppRubric Docente</option>
-            <option value="otra">Otra consulta</option>
-          </select>
-        </label>
-        <label>Mensaje<textarea name="mensaje" required maxlength="3000" placeholder="Por ejemplo: cuántos grados y secciones tienen y qué les interesa ver."></textarea></label>
-        <div class="hp" aria-hidden="true"><label>No llenar<input name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
-        <input type="hidden" name="t" id="form-t" value="" />
-        <div class="status" id="form-status" role="status"></div>
-        <div class="form-foot">
-          <small>Usamos sus datos solo para responderle.</small>
-          <button class="btn btn-gold" type="submit">Enviar mensaje</button>
-        </div>
-      </form>
+      <div class="msg hs-card">
+        <script src="https://js.hsforms.net/forms/embed/51874415.js" defer></script>
+        <div class="hs-form-frame" data-region="na1" data-form-id="f5f2b06a-d941-41ff-a945-73b8424dd9bd" data-portal-id="51874415"></div>
+        <small class="hs-note">Usamos sus datos solo para responderle.</small>
+      </div>
     </div>
   </div>
 </section>
@@ -701,37 +682,10 @@
   window.addEventListener('scroll', spy, { passive: true });
   spy();
 
-  // ---------- Formulario de contacto ----------
-  var form = document.getElementById('contact-form');
-  var status = document.getElementById('form-status');
-  document.getElementById('form-t').value = String(Math.floor(Date.now() / 1000));
-  function show(kind, text) { status.className = 'status ' + kind; status.textContent = text; }
-  if (/[?&]enviado=1/.test(location.search)) show('ok', 'Mensaje enviado. Le responderemos pronto.');
-
-  // Los botones «Solicitar prueba» llegan al formulario con el interés ya elegido.
-  var interes = document.getElementById('form-interes');
-  Array.prototype.forEach.call(document.querySelectorAll('[data-interes]'), function (a) {
-    a.addEventListener('click', function () { interes.value = a.getAttribute('data-interes'); });
-  });
-  if (/#prueba-colegio$/.test(location.hash)) { interes.value = 'prueba-colegio'; document.getElementById('contacto').scrollIntoView(); }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var missing = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (f) { return !f.value.trim(); });
-    if (missing.length) { show('err', 'Complete nombre, correo, centro educativo y mensaje.'); missing[0].focus(); return; }
-    if (!form.correo.validity.valid) { show('err', 'Revise el correo: debe tener la forma nombre@dominio.com.'); form.correo.focus(); return; }
-    var submit = form.querySelector('button[type=submit]');
-    submit.disabled = true; submit.textContent = 'Enviando…';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (res.ok) { show('ok', res.d.message || 'Mensaje enviado. Le responderemos pronto.'); form.reset(); }
-        else { show('err', res.d.message || 'No se pudo enviar el mensaje. Escríbanos por WhatsApp.'); }
-      })
-      .catch(function () { show('err', 'No se pudo enviar el mensaje. Revise su conexión o escríbanos por WhatsApp.'); })
-      .then(function () { submit.disabled = false; submit.textContent = 'Enviar mensaje'; });
-  });
 })();
 </script>
+<!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-na1.hs-scripts.com/51874415.js"></script>
+<!-- End of HubSpot Embed Code -->
 </body>
 </html>
