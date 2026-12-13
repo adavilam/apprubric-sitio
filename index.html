@@ -231,8 +231,35 @@
   .channels small { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #8193AA; }
   .channels span { font-size: 16px; color: #fff; }
   form.msg { background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
-  .hs-card { background: #fff; color: #1b2a3d; }
   .hs-note { color: #5b6b7f; }
+
+  /* ================= Solicitar demostración (ventana emergente) ================= */
+  .demo-fab {
+    position: fixed; top: 16px; right: 20px; z-index: 20;
+    background: var(--gold-bright); color: var(--navy); border: 0; border-radius: 999px;
+    padding: 11px 20px; font: 700 14.5px var(--body); cursor: pointer;
+    box-shadow: 0 12px 28px -12px rgba(20,40,66,.7);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .demo-fab:hover { background: #E5BD69; transform: translateY(-1px); }
+  .demo-mini {
+    display: none; background: var(--gold-bright); color: var(--navy); border: 0; border-radius: 8px;
+    padding: 8px 12px; font: 700 13.5px var(--body); cursor: pointer; margin-left: auto; margin-right: 10px;
+  }
+  .demo-dialog {
+    border: 0; border-radius: 18px; padding: 0; width: min(560px, 94vw); max-height: 92vh;
+    background: #fff; color: #1b2a3d; box-shadow: 0 30px 70px -20px rgba(0,0,0,.6);
+  }
+  .demo-dialog::backdrop { background: rgba(15,26,40,.65); }
+  .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px 0; }
+  .demo-head h2 { margin: 0; font: 700 21px var(--display); color: var(--navy); }
+  .demo-close { background: transparent; border: 0; font-size: 30px; line-height: 1; cursor: pointer; color: #5b6b7f; padding: 0 4px; }
+  .demo-body { padding: 6px 22px 8px; min-height: 260px; }
+  .demo-loading { color: #5b6b7f; padding: 40px 0; text-align: center; }
+  .demo-dialog .hs-note { display: block; padding: 0 22px 18px; }
+  .demo-card { background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; align-content: start; }
+  .demo-card h3 { margin: 0; font: 700 22px var(--display); color: #fff; }
+  .demo-card p { margin: 0; color: #C3CEDA; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: #D3DCE6; }
   label .opt { font-weight: 400; color: #8193AA; }
@@ -266,6 +293,8 @@
   @media (max-width: 900px) {
     :root { --side: 0px; }
     .topbar { display: flex; }
+    .demo-fab { display: none; }
+    .demo-mini { display: inline-block; }
     .sidebar { width: 286px; transform: translateX(-100%); transition: transform .25s ease; visibility: hidden; }
     body.menu-open .sidebar { transform: none; visibility: visible; box-shadow: 20px 0 40px -20px rgba(0,0,0,.5); }
     body.menu-open .scrim { display: block; position: fixed; inset: 0; background: rgba(15,26,40,.5); z-index: 29; }
@@ -287,8 +316,10 @@
 
 <header class="topbar">
   <a class="side-brand" href="#inicio"><img src="marca/isotipo.svg" alt="" width="34" height="34" /><span class="word">App<b>Rubric</b></span></a>
+  <button class="demo-mini" type="button" data-demo>Pedir demo</button>
   <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
 </header>
+<button class="demo-fab" type="button" data-demo>Solicitar demostración</button>
 <div class="scrim" aria-hidden="true"></div>
 
 <aside class="sidebar" id="menu" aria-label="Menú del sitio">
@@ -329,7 +360,7 @@
     <ul><li><a href="#demo">Solicitar la prueba</a></li><li><a href="#contacto">Contacto</a></li></ul>
   </nav>
   <div class="side-cta">
-    <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Prueba para mi colegio</a>
+    <a class="btn btn-gold" href="#contacto" data-demo>Prueba para mi colegio</a>
     <a class="btn btn-line-dark" href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Prueba gratis para docentes</a>
     <a class="btn btn-line-dark" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20una%20demostraci%C3%B3n%20de%20AppRubric" target="_blank" rel="noopener">WhatsApp 5819 6269</a>
   </div>
@@ -345,7 +376,8 @@
       <h1>Del instrumento a la nota de corte, <em>sin una sola suma a mano.</em></h1>
       <p class="lede">AppRubric acompaña todo el ciclo evaluativo: el docente diseña con apoyo de inteligencia artificial, Dirección autoriza y analiza, el sistema calcula cada nota según la norma y las familias ven el progreso en tiempo real. Hay dos versiones con el mismo motor de notas: <strong>AppRubric Colegios</strong>, para todo el centro, y <strong>AppRubric Docente</strong>, para el docente que trabaja por su cuenta.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#colegios">AppRubric Colegios</a>
+        <button class="btn btn-gold" type="button" data-demo>Solicitar demostración</button>
+        <a class="btn btn-line" href="#colegios">AppRubric Colegios</a>
         <a class="btn btn-line" href="#docente">AppRubric Docente</a>
       </div>
       <p class="proof">En uso diario en un centro educativo nicaragüense, con datos reales.</p>
@@ -403,7 +435,7 @@
           <b>Prueba de 7 días para su colegio</b>
           <small>Le enviamos un acceso personal a la demo completa, con cuentas de Director, Coordinación, Registro y Docente.</small>
           <div class="cta-row">
-            <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Solicitar prueba</a>
+            <a class="btn btn-gold" href="#contacto" data-demo>Solicitar prueba</a>
             <a class="btn btn-line" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20la%20prueba%20de%20AppRubric%20Colegios%20para%20mi%20colegio" target="_blank" rel="noopener">Por WhatsApp</a>
           </div>
         </div>
@@ -547,7 +579,7 @@
 
     <div class="band">
       <p>¿Quiere ver el análisis con los datos de su propio centro?</p>
-      <a class="btn btn-gold" href="#contacto">Solicitar una demostración</a>
+      <a class="btn btn-gold" href="#contacto" data-demo>Solicitar una demostración</a>
     </div>
   </div>
 </section>
@@ -621,7 +653,7 @@
     <p class="lede">Un recorrido completo con cuentas de Dirección, Coordinación, Registro y Docente, en un entorno de práctica con datos ficticios. Le enviamos un acceso personal.</p>
     <div class="demo-card">
       <div class="cta-row">
-        <a class="btn btn-gold" href="#contacto" data-interes="prueba-colegio">Solicitar prueba de 7 días</a>
+        <a class="btn btn-gold" href="#contacto" data-demo>Solicitar prueba de 7 días</a>
         <a class="btn btn-line" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20la%20prueba%20de%20AppRubric%20Colegios%20para%20mi%20colegio" target="_blank" rel="noopener">Por WhatsApp</a>
       </div>
       <p class="demo-note">¿Es docente? <a href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Pida su prueba gratis de AppRubric Docente</a>.</p>
@@ -642,16 +674,25 @@
         <li><a href="https://www.facebook.com/AppRubric" target="_blank" rel="noopener"><small>Facebook</small><span>AppRubric</span></a></li>
       </ul>
 
-      <div class="msg hs-card">
-        <script src="https://js.hsforms.net/forms/embed/51874415.js" defer></script>
-        <div class="hs-form-frame" data-region="na1" data-form-id="f5f2b06a-d941-41ff-a945-73b8424dd9bd" data-portal-id="51874415"></div>
-        <small class="hs-note">Usamos sus datos solo para responderle.</small>
+      <div class="demo-card">
+        <h3>Solicite su demostración</h3>
+        <p>Déjenos los datos de su colegio y le respondemos lo más pronto posible para coordinar una demostración de unos 15 minutos.</p>
+        <div><button class="btn btn-gold" type="button" data-demo>Solicitar demostración</button></div>
       </div>
     </div>
   </div>
 </section>
 
 </main>
+
+<dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
+  <div class="demo-head">
+    <h2 id="demo-title">Solicite su demostración</h2>
+    <button class="demo-close" type="button" aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="demo-body" id="demo-form-host"><p class="demo-loading">Cargando el formulario…</p></div>
+  <small class="hs-note">Usamos sus datos solo para responderle.</small>
+</dialog>
 
 <footer class="site" style="margin-left:var(--side)">
   <div class="wrap">
@@ -681,6 +722,28 @@
   }
   window.addEventListener('scroll', spy, { passive: true });
   spy();
+
+  // ---------- Ventana "Solicitar demostración" (formulario de HubSpot) ----------
+  var dlg = document.getElementById('demo-dialog');
+  var host = document.getElementById('demo-form-host');
+  var formLoaded = false;
+  function openDemo() {
+    if (!formLoaded) {
+      formLoaded = true;
+      host.innerHTML = '<div class="hs-form-frame" data-region="na1" data-form-id="f5f2b06a-d941-41ff-a945-73b8424dd9bd" data-portal-id="51874415"></div>';
+      var s = document.createElement('script');
+      s.src = 'https://js.hsforms.net/forms/embed/51874415.js';
+      s.async = true;
+      document.body.appendChild(s);
+    }
+    setMenu(false);
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-demo]')).forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); openDemo(); });
+  });
+  dlg.querySelector('.demo-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
 })();
 </script>
