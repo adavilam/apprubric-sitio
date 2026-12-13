@@ -1,6 +1,6 @@
 <?php
 /**
- * Formulario de contacto de apprubric.net: envía el mensaje a apprubricnic@gmail.com.
+ * Formulario de contacto de apprubric.net: envía el mensaje a admin@apprubric.net.
  *
  * Protecciones: campo trampa para robots (sitio_web), tiempo mínimo de llenado,
  * un envío por minuto por IP, límites de largo y limpieza de saltos de línea en
@@ -8,7 +8,7 @@
  * Responde JSON si la página lo pide con fetch; si no, vuelve a la página.
  */
 
-const DESTINO = 'apprubricnic@gmail.com';
+const DESTINO = 'admin@apprubric.net';
 const REMITENTE = 'no-reply@apprubric.net';
 const ESPERA_SEGUNDOS = 60;
 
