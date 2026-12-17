@@ -1,6 +1,7 @@
 <?php
 /**
- * Formulario de contacto de apprubric.net: envía el mensaje a admin@apprubric.net.
+ * Formulario de contacto de apprubric.net: envía el mensaje a admin@apprubric.net y, si existe
+ * contacto-crm.config.php (solo en el servidor, fuera de Git), también crea una Referencia en el CRM.
  *
  * Protecciones: campo trampa para robots (sitio_web), tiempo mínimo de llenado,
  * un envío por minuto por IP, límites de largo y limpieza de saltos de línea en
@@ -38,6 +39,53 @@ function linea(string $texto): string
     return trim(preg_replace('/[\r\n]+/', ' ', $texto) ?? '');
 }
 
+/**
+ * Crea una Referencia en el CRM (EspoCRM, «Captura de Referencias»). Solo si existe
+ * contacto-crm.config.php con ['url' => 'https://crm.apprubric.net/api/v1/LeadCapture/<clave>'].
+ * Esa clave NO va en el repositorio (es público). Un fallo del CRM nunca impide el correo.
+ */
+function enviarAlCrm(string $nombre, string $correo, string $centro, string $telefono, string $interes, string $mensaje): void
+{
+    $archivo = __DIR__ . '/contacto-crm.config.php';
+    $config = is_file($archivo) ? include $archivo : null;
+    $url = is_array($config) ? (string) ($config['url'] ?? '') : '';
+    if (! str_starts_with($url, 'https://') || ! function_exists('curl_init')) {
+        return;
+    }
+    $datos = [
+        'lastName' => $nombre,
+        'emailAddress' => $correo,
+        'accountName' => $centro,
+        'description' => "Me interesa: {$interes}\n\n{$mensaje}",
+    ];
+    if ($telefono !== '') {
+        $datos['phoneNumber'] = $telefono;
+    }
+    foreach ([$datos, array_diff_key($datos, ['phoneNumber' => 1])] as $intento) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode($intento, JSON_UNESCAPED_UNICODE),
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 4,
+            CURLOPT_TIMEOUT => 8,
+        ]);
+        curl_exec($ch);
+        $codigo = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($codigo >= 200 && $codigo < 300) {
+            return;
+        }
+        if ($codigo !== 400 || ! isset($intento['phoneNumber'])) {
+            error_log("contacto.php: el CRM respondió {$codigo}");
+
+            return;
+        }
+        // 400 con teléfono: suele ser un teléfono con formato raro; se reintenta sin él.
+    }
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: /#contacto', true, 303);
     exit;
@@ -64,6 +112,9 @@ const INTERESES = [
 ];
 $interes = INTERESES[campo('interes', 40)] ?? 'Otra consulta';
 
+if (($_POST['consentimiento'] ?? '') !== '1') {
+    responder(422, 'Marque la casilla para que podamos usar sus datos y responderle.');
+}
 if ($nombre === '' || $centro === '' || $mensaje === '') {
     responder(422, 'Complete nombre, correo, centro educativo y mensaje.');
 }
@@ -93,6 +144,8 @@ $encabezados = implode("\r\n", [
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
 ]);
+
+enviarAlCrm($nombre, $correo, $centro, $telefono, $interes, $mensaje);
 
 if (! mail(DESTINO, $asunto, $cuerpo, $encabezados, '-f' . REMITENTE)) {
     responder(500, 'No se pudo enviar el mensaje. Escríbanos por WhatsApp al +505 5819 6269.');

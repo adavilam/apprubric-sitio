@@ -2,3 +2,6 @@
 .env*
 .htaccess
 _ampliado_*.png
+
+# Clave de captura del CRM: solo en el servidor
+contacto-crm.config.php

@@ -257,6 +257,14 @@
   .demo-body { padding: 6px 22px 8px; min-height: 260px; }
   .demo-loading { color: #5b6b7f; padding: 40px 0; text-align: center; }
   .demo-dialog .hs-note { display: block; padding: 0 22px 18px; }
+  .demo-dialog form { display: grid; gap: 12px; padding: 4px 0 10px; }
+  .demo-dialog label { color: #1b2a3d; font-size: 13.5px; }
+  .demo-dialog label .opt { color: #6a7b90; }
+  .demo-dialog input, .demo-dialog textarea, .demo-dialog select { background: #f4f6f9; border-color: #d3dbe5; }
+  .demo-dialog textarea { min-height: 92px; }
+  .demo-dialog .status.ok { background: #e3f3ee; color: #14513f; }
+  .demo-dialog .status.err { background: #fbe9e6; color: #7a2418; }
+  .demo-dialog .btn { justify-self: start; }
   .demo-card { background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 18px; padding: 28px; display: grid; gap: 16px; align-content: start; }
   .demo-card h3 { margin: 0; font: 700 22px var(--display); color: #fff; }
   .demo-card p { margin: 0; color: #C3CEDA; }
@@ -360,7 +368,7 @@
     <ul><li><a href="#demo">Solicitar la prueba</a></li><li><a href="#contacto">Contacto</a></li></ul>
   </nav>
   <div class="side-cta">
-    <a class="btn btn-gold" href="#contacto" data-demo>Prueba para mi colegio</a>
+    <a class="btn btn-gold" href="#contacto" data-demo data-interes="prueba-colegio">Prueba para mi colegio</a>
     <a class="btn btn-line-dark" href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Prueba gratis para docentes</a>
     <a class="btn btn-line-dark" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20una%20demostraci%C3%B3n%20de%20AppRubric" target="_blank" rel="noopener">WhatsApp 5819 6269</a>
   </div>
@@ -435,7 +443,7 @@
           <b>Prueba de 7 días para su colegio</b>
           <small>Le enviamos un acceso personal a la demo completa, con cuentas de Director, Coordinación, Registro y Docente.</small>
           <div class="cta-row">
-            <a class="btn btn-gold" href="#contacto" data-demo>Solicitar prueba</a>
+            <a class="btn btn-gold" href="#contacto" data-demo data-interes="prueba-colegio">Solicitar prueba</a>
             <a class="btn btn-line" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20la%20prueba%20de%20AppRubric%20Colegios%20para%20mi%20colegio" target="_blank" rel="noopener">Por WhatsApp</a>
           </div>
         </div>
@@ -653,7 +661,7 @@
     <p class="lede">Un recorrido completo con cuentas de Dirección, Coordinación, Registro y Docente, en un entorno de práctica con datos ficticios. Le enviamos un acceso personal.</p>
     <div class="demo-card">
       <div class="cta-row">
-        <a class="btn btn-gold" href="#contacto" data-demo>Solicitar prueba de 7 días</a>
+        <a class="btn btn-gold" href="#contacto" data-demo data-interes="prueba-colegio">Solicitar prueba de 7 días</a>
         <a class="btn btn-line" href="https://wa.me/50558196269?text=Hola%2C%20quisiera%20la%20prueba%20de%20AppRubric%20Colegios%20para%20mi%20colegio" target="_blank" rel="noopener">Por WhatsApp</a>
       </div>
       <p class="demo-note">¿Es docente? <a href="https://docente.apprubric.net/app/" target="_blank" rel="noopener">Pida su prueba gratis de AppRubric Docente</a>.</p>
@@ -690,7 +698,35 @@
     <h2 id="demo-title">Solicite su demostración</h2>
     <button class="demo-close" type="button" aria-label="Cerrar">&times;</button>
   </div>
-  <div class="demo-body" id="demo-form-host"><p class="demo-loading">Cargando el formulario…</p></div>
+  <div class="demo-body" id="demo-form-host">
+    <form id="demo-form" action="contacto.php" method="post" novalidate>
+      <label>Me interesa
+        <select name="interes" id="demo-interes">
+          <option value="demo-guiada">Una demostración guiada para mi colegio</option>
+          <option value="prueba-colegio">La prueba de 7 días para mi colegio</option>
+          <option value="docente">AppRubric Docente</option>
+          <option value="otra">Otra consulta</option>
+        </select>
+      </label>
+      <div class="field-row">
+        <label>Nombre y apellido <input type="text" name="nombre" maxlength="120" required autocomplete="name"></label>
+        <label>Correo electrónico <input type="email" name="correo" maxlength="160" required autocomplete="email"></label>
+      </div>
+      <div class="field-row">
+        <label>Centro educativo <input type="text" name="centro" maxlength="160" required></label>
+        <label>Teléfono <span class="opt">(opcional)</span> <input type="tel" name="telefono" maxlength="40" autocomplete="tel" placeholder="+505 0000 0000"></label>
+      </div>
+      <label>Mensaje <textarea name="mensaje" maxlength="3000" required placeholder="Cuéntenos brevemente qué necesita o cuándo le queda bien una demostración."></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="t" id="demo-t" value="">
+      <label style="grid-template-columns: auto 1fr; align-items: start; gap: 10px; font-weight: 400;">
+        <input type="checkbox" name="consentimiento" value="1" required style="width: auto; margin-top: 4px;">
+        <span>Acepto que AppRubric use estos datos solo para responderme y contactarme sobre mi solicitud.</span>
+      </label>
+      <button class="btn btn-gold" type="submit" id="demo-enviar">Enviar solicitud</button>
+      <div class="status" id="demo-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
   <small class="hs-note">Usamos sus datos solo para responderle.</small>
 </dialog>
 
@@ -723,24 +759,34 @@
   window.addEventListener('scroll', spy, { passive: true });
   spy();
 
-  // ---------- Ventana "Solicitar demostración" (formulario de HubSpot) ----------
+  // ---------- Ventana "Solicitar demostración" (formulario propio -> contacto.php -> correo y CRM) ----------
   var dlg = document.getElementById('demo-dialog');
-  var host = document.getElementById('demo-form-host');
-  var formLoaded = false;
-  function openDemo() {
-    if (!formLoaded) {
-      formLoaded = true;
-      host.innerHTML = '<div class="hs-form-frame" data-region="na1" data-form-id="f5f2b06a-d941-41ff-a945-73b8424dd9bd" data-portal-id="51874415"></div>';
-      var s = document.createElement('script');
-      s.src = 'https://js.hsforms.net/forms/embed/51874415.js';
-      s.async = true;
-      document.body.appendChild(s);
-    }
+  var form = document.getElementById('demo-form');
+  var estado = document.getElementById('demo-status');
+  var boton = document.getElementById('demo-enviar');
+  function openDemo(interes) {
+    if (interes) document.getElementById('demo-interes').value = interes;
+    document.getElementById('demo-t').value = Math.floor(Date.now() / 1000);
+    estado.className = 'status'; estado.textContent = '';
     setMenu(false);
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    boton.disabled = true; estado.className = 'status'; estado.textContent = '';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        estado.className = 'status ' + (x.ok ? 'ok' : 'err');
+        estado.textContent = x.d.message || (x.ok ? 'Solicitud enviada. Le responderemos pronto.' : 'No se pudo enviar. Escríbanos por WhatsApp al +505 5819 6269.');
+        if (x.ok) form.reset();
+      })
+      .catch(function () { estado.className = 'status err'; estado.textContent = 'No se pudo enviar. Escríbanos por WhatsApp al +505 5819 6269.'; })
+      .then(function () { boton.disabled = false; });
+  });
   Array.prototype.slice.call(document.querySelectorAll('[data-demo]')).forEach(function (el) {
-    el.addEventListener('click', function (e) { e.preventDefault(); openDemo(); });
+    el.addEventListener('click', function (e) { e.preventDefault(); openDemo(el.getAttribute('data-interes')); });
   });
   dlg.querySelector('.demo-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
